@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AMM: Kajian dan Manajemen</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f8f6;--card:#fff;--ink:#10231c;--mute:#5d6880;--blue:#0f8a5f;--soft:#e2f3ea;--line:#dde8e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1411;--card:#14221d;--ink:#eef2fb;--mute:#9ba8c4;--soft:#17392d;--line:#27403a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1411;--card:#14221d;--ink:#eef2fb;--mute:#9ba8c4;--soft:#17392d;--line:#27403a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:18px 16px 96px}h1{font-size:26px;line-height:1.2;margin:0}h2{font-size:17px;margin:22px 0 8px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin:8px 0;overflow-wrap:anywhere}
+.hero{background:var(--blue);color:#fff;border-radius:22px;padding:18px;margin-top:14px}
+input,select,textarea,button{font:inherit;color:var(--ink)}input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:4px 0}
+button,.btn{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:9px 14px;font-weight:600;text-decoration:none;display:inline-block;cursor:pointer;margin:4px 4px 0 0}
+.alt{background:var(--soft);color:var(--ink)}small{color:var(--mute);display:block}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:4px;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{background:none;color:var(--mute);margin:0;flex:1;max-width:150px}nav button.on{background:var(--blue);color:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 0}.tabs button{background:var(--soft);color:var(--ink)}.tabs button.on{background:var(--blue);color:#fff}
+[hidden]{display:none!important}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+body{background:linear-gradient(200deg,var(--soft),var(--bg) 340px) var(--bg);min-height:100vh}main{max-width:440px;padding-bottom:110px}
+.row{display:flex;gap:10px;align-items:center}.row>div{flex:1;min-width:0}
+.av{width:44px;height:44px;flex:none;border-radius:50%;background:linear-gradient(135deg,#3cc08e,#0f8a5f);color:#fff;display:grid;place-items:center;font-weight:800}
+header h1{font-size:20px}#cari{margin-top:14px;padding:13px 16px;border-radius:16px}
+.hero{background:linear-gradient(130deg,#14a06c,#0a6b4a);box-shadow:0 12px 24px #0f8a5f4d}
+.hero .av{background:#ffffff33}.hero .btn{background:#fff;color:#0a6b4a;margin:0;padding:9px}
+.strip{background:#ffffff24;border-radius:12px;padding:8px 12px;margin-top:12px;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tiles button{background:none;color:var(--ink);padding:0;margin:0;font-size:12px}
+.tiles i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 6px;border-radius:18px}
+#prokerPub{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}#prokerPub .card{flex:0 0 72%;scroll-snap-align:start}
+.tag{display:inline-block;background:var(--soft);color:var(--blue);border-radius:8px;padding:2px 9px;font-size:12px;font-weight:600;margin-bottom:8px}
+.card{box-shadow:0 6px 18px #2f5bb014}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:416px;margin:auto;border:0;border-radius:32px;padding:8px;box-shadow:0 10px 30px #1c3a7a33}
+nav button{border-radius:24px;flex:1}nav button span{display:none}nav button.on span{display:inline;margin-left:8px}
+
+:root{--nav:#fff;--ico:#22232b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nav:#232429;--ico:#c9cbd6}}
+:root[data-theme=dark]{--nav:#232429;--ico:#c9cbd6}
+nav.wave{--i:0;position:fixed;display:flex;align-items:center;height:68px;padding:0 18px;gap:0;background:var(--nav);border:0;border-radius:34px;box-shadow:none;filter:drop-shadow(0 8px 16px #0000002e)}
+nav.wave:has(button:nth-child(2).on){--i:1}
+nav.wave:has(button:nth-child(3).on){--i:2}
+nav.wave:has(button:nth-child(4).on){--i:3}
+nav.wave:has(button:nth-child(5).on){--i:4}
+nav.wave::before{content:"";position:absolute;left:calc(18px + (100% - 36px) * (var(--i) + .5) / 5);top:-15px;width:100px;height:16px;transform:translateX(-50%);background:var(--nav);clip-path:path("M0 16C25 16 29 0 50 0S75 16 100 16Z");transition:left .35s ease}
+nav.wave button{flex:1 1 0;min-width:0;height:52px;margin:0;padding:0;background:none;color:var(--ico);border-radius:26px;transition:transform .35s ease}
+nav.wave button svg{position:relative}
+nav.wave button.on{background:none;color:#fff;transform:translateY(-8px);position:relative}
+nav.wave button.on::before{content:"";position:absolute;left:50%;top:0;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:linear-gradient(140deg,#1db67e,#0b7a55);box-shadow:0 6px 18px #12996a80}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.wave button.on{color:#4fd6a2}:root:not([data-theme=light]) nav.wave button.on::before{background:none;border:3px solid #2fbf8a}}
+:root[data-theme=dark] nav.wave button.on{color:#4fd6a2}
+:root[data-theme=dark] nav.wave button.on::before{background:none;border:3px solid #2fbf8a}
+@media(prefers-reduced-motion:reduce){nav.wave::before,nav.wave button{transition:none}}
+body{background:var(--bg)}main{padding:0 0 120px}
+header.atas{background:linear-gradient(145deg,#12936a,#0a5c43);color:#fff;padding:18px 20px 44px;position:relative;overflow:hidden}
+header.atas::after{content:"";position:absolute;width:190px;height:190px;right:-50px;top:10px;border:26px solid #ffffff12;border-radius:50%}
+header.atas small{color:#d5f0e4}header.atas b{display:block}header.atas h1{font-size:28px;margin-top:18px;max-width:300px}
+header.atas .av{background:#ffffff26}.pin{border:1.5px solid #ffffff99;background:none}
+.sheet{background:var(--bg);border-radius:28px 28px 0 0;margin-top:-24px;padding:8px 18px;position:relative;z-index:1}
+.sheet::before{content:"";display:block;width:34px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 6px}
+.judul{display:flex;justify-content:space-between;align-items:center}.judul button{background:none;color:var(--mute);padding:0;margin:14px 0 0;font-size:12px}
+.tiles i{background:var(--card)!important;border:1px solid var(--line);width:64px;height:64px}
+.banner{display:flex;gap:12px;align-items:center;width:100%;margin:18px 0 0;padding:12px;background:#073b2c;color:#fff;border-radius:16px;text-align:left}
+.banner span{flex:1}.banner i{display:grid;place-items:center;width:52px;height:46px;border-radius:10px;background:#e2f3ea;color:#0a5c43}
+.layar{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#073b2c;color:#fff;display:grid;place-items:center;text-align:center}
+.layar iframe{width:100%;height:100%;border:0}
+</style></head><body>
+<main><header class="atas"><div class="row"><span class="av pin"><svg viewBox="0 0 24 24"><path d="M12 21c-9-9-7-17 0-17s9 8 0 17z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Organisasi</small><b>AMM</b></div><span class="av">AM</span></div><h1>Temukan kajian pilihanmu.</h1></header>
+<div class="sheet"><p id="status" class="card" hidden></p>
+<section id="beranda">
+<input id="cari" type="search" placeholder="Cari program kerja" aria-label="Cari program kerja">
+<h2>Live kajian</h2>
+<div class="layar" id="layar">Belum ada siaran langsung</div>
+<div class="card row"><div><b id="kJudul">Belum ada jadwal kajian</b><small id="kInfo"></small></div><a id="kLink" class="btn" target="_blank" rel="noopener" hidden>Buka</a></div>
+<h2>Layanan</h2><div class="tiles"><button data-go="Request ustadz"><i style="background:#fdeaea;color:#e0484d"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg></i>Ustadz</button><button data-go="Request tema kajian"><i style="background:#e5eefe;color:#0f8a5f"><svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zv14"/></svg></i>Tema</button><button data-go="Saran dan masukan"><i style="background:#e0f6ef;color:#0e9c78"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></i>Saran</button><button data-go="Pertanyaan"><i style="background:#fff2d9;color:#d98a06"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9c1-3 7-2 5 1l-2 2v2m0 3v.5"/></svg></i>Tanya</button></div>
+<button type="button" class="banner" id="bWa"><i><svg viewBox="0 0 24 24"><path d="M12 21c-9-9-7-17 0-17s9 8 0 17z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span>Punya pertanyaan? Chat admin lewat WhatsApp</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<div class="judul"><h2>Program kerja</h2><button type="button" id="bSemua">Lihat semua</button></div><div id="prokerPub"></div>
+</section>
+<section id="kirim" hidden>
+<h2>Saran dan request</h2>
+<form id="fKirim">
+<select name="jenis"><option>Saran dan masukan</option><option>Request ustadz</option><option>Request tema kajian</option><option>Pertanyaan</option></select>
+<input name="nama" placeholder="Nama (boleh dikosongkan)" maxlength="80">
+<input name="kontak" placeholder="Nomor WA (opsional)" maxlength="20">
+<textarea name="isi" rows="4" placeholder="Tulis pesan, nama ustadz, atau tema" required maxlength="800"></textarea>
+<button>Kirim ke kotak saran</button><button type="button" class="alt" id="viaWa">Kirim lewat WhatsApp</button>
+</form>
+</section>
+</div></main>
+<nav class="wave"><button type="button" data-v="beranda" class="on" aria-label="Beranda" title="Beranda"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button><button type="button" data-v="kirim" class="" aria-label="Saran" title="Saran"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-4 15l-4 1 1-4a8 8 0 0 1 7-12z"/></svg></button><button type="button" data-go="Request ustadz" class="" aria-label="Request ustadz" title="Request ustadz"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="bLive" class="" aria-label="Live kajian" title="Live kajian"><svg viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 1H4zm4 4h4"/></svg></button><button type="button" id="bAdmin" class="" aria-label="Hubungi admin" title="Hubungi admin"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0z"/></svg></button></nav>
+<script>
+// ISI dengan URL Web App dari Apps Script (berakhiran /exec)
+const API='https://script.google.com/macros/s/AKfycbxlYWCW7n8BiVvL5v6mnTJks6sB4Jkh7T0usPhWpYVSDCXVDcyApfTlQbjcTmIGLlFA_A/exec';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rp=n=>(n<0?'-':'')+'Rp'+Math.abs(n).toLocaleString('id-ID');
+const wa=(no,t)=>{let n=String(no||'').replace(/\D/g,'');if(n[0]==='0')n='62'+n.slice(1);return 'https://wa.me/'+n+'?text='+encodeURIComponent(t)};
+const list=(el,arr,fn,kosong)=>$(el).innerHTML=arr.length?arr.map(x=>'<div class="card">'+fn(x)+'</div>').join(''):`<div class="card">${kosong}</div>`;
+const say=t=>{const s=$('#status');s.textContent=t;s.hidden=false;s.scrollIntoView({block:'nearest'})};
+const post=async b=>{const r=await (await fetch(API,{method:'POST',body:JSON.stringify(b)})).json();if(r.error)throw new Error(r.error);return r};
+const pk=x=>`<span class="tag">${esc(x.st)}</span><br><b>${esc(x.nama)}</b><small>${esc(x.waktu)}</small>`;
+let data={pub:[],proker:[]};
+const kj=()=>data.pub.find(x=>x.id==='kajian')||{};
+function render(){const k=kj(),q=$('#cari').value.toLowerCase();
+ $('#kJudul').textContent=k.judul||'Belum ada jadwal kajian';$('#kInfo').textContent=k.info||'Jadwal akan diumumkan pengurus';
+ const ok=/^https:\/\//.test(k.url||'');$('#kLink').hidden=!ok;if(ok)$('#kLink').href=k.url;
+ const yt=ok&&k.url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/))([\w-]{11})/),id=yt?yt[1]:'';
+ if($('#layar').dataset.isi!==(id||String(!!ok))){$('#layar').dataset.isi=id||String(!!ok);
+  $('#layar').innerHTML=id?`<iframe src="https://www.youtube.com/embed/${id}" title="Live kajian" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`:ok?'Tekan Buka untuk menonton':'Belum ada siaran langsung'}
+ list('#prokerPub',data.proker.filter(x=>String(x.nama).toLowerCase().includes(q)),pk,'Program kerja belum diumumkan.')}
+const pilih=b=>$$('nav button').forEach(x=>x.classList.toggle('on',x===b));
+const tampil=b=>{$('#status').hidden=true;pilih(b);$$('section').forEach(x=>x.hidden=x.id!==b.dataset.v)};
+$$('nav [data-v]').forEach(b=>b.onclick=()=>tampil(b));
+$$('[data-go]').forEach(b=>b.onclick=()=>{tampil($('nav [data-v=kirim]'));if(b.closest('nav'))pilih(b);$('#fKirim').elements.jenis.value=b.dataset.go});
+$('#cari').oninput=render;
+$('#bLive').onclick=()=>{tampil($('nav [data-v=beranda]'));pilih($('#bLive'));$('#layar').scrollIntoView({behavior:'smooth',block:'center'})};
+$('#bSemua').onclick=()=>{const p=$('#prokerPub');p.style.flexDirection=p.style.flexDirection?'':'column';$('#bSemua').textContent=p.style.flexDirection?'Ringkas':'Lihat semua'};
+$('#bWa').onclick=()=>$('#bAdmin').click();
+$('#bAdmin').onclick=()=>{pilih($('#bAdmin'));const k=kj();if(k.admin)window.open(wa(k.admin,'Assalamu’alaikum, saya ingin bertanya.'),'_blank');else say('Nomor WA admin belum diatur pengurus.')};
+$('#fKirim').onsubmit=async e=>{e.preventDefault();const f=e.target,btn=f.querySelector('button');
+ if(!API)return say('Website belum tersambung. Gunakan tombol WhatsApp.');
+ btn.disabled=true;try{await post({a:'kirim',v:Object.fromEntries(new FormData(f))});f.reset();say('Pesan terkirim. Jazakumullah khairan.')}catch(x){say('Pesan belum terkirim. Periksa koneksi lalu coba lagi.')}btn.disabled=false};
+$('#viaWa').onclick=()=>{const k=kj(),v=Object.fromEntries(new FormData($('#fKirim')));
+ if(!k.admin)return say('Nomor WA admin belum diatur pengurus.');
+ window.open(wa(k.admin,`${v.jenis}\nDari: ${v.nama||'Hamba Allah'}\n${v.isi}`),'_blank')};
+$$('[data-go]').forEach(b=>b.onclick=()=>{$('nav [data-v=kirim]').click();$('#fKirim').elements.jenis.value=b.dataset.go});
+render();
+if(API)fetch(API).then(r=>r.json()).then(d=>{data=d;render()}).catch(()=>say('Jadwal belum bisa dimuat. Coba muat ulang halaman.'));
+</script></body></html>
