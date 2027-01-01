@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AMM: Kajian dan Manajemen</title>
+<title>Admin AMM</title>
+<meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f5f8f6;--card:#fff;--ink:#10231c;--mute:#5d6880;--blue:#0f8a5f;--soft:#e2f3ea;--line:#dde8e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -65,29 +66,34 @@ header.atas .av{background:#ffffff26}.pin{border:1.5px solid #ffffff99;backgroun
 .layar{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#073b2c;color:#fff;display:grid;place-items:center;text-align:center}
 .layar iframe{width:100%;height:100%;border:0}
 </style></head><body>
-<main><header class="atas"><div class="row"><span class="av pin"><svg viewBox="0 0 24 24"><path d="M12 21c-9-9-7-17 0-17s9 8 0 17z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Organisasi</small><b>AMM</b></div><span class="av">AM</span></div><h1>Temukan kajian pilihanmu.</h1></header>
-<div class="sheet"><p id="status" class="card" hidden></p>
-<section id="beranda">
-<input id="cari" type="search" placeholder="Cari program kerja" aria-label="Cari program kerja">
-<h2>Live kajian</h2>
-<div class="layar" id="layar">Belum ada siaran langsung</div>
-<div class="card row"><div><b id="kJudul">Belum ada jadwal kajian</b><small id="kInfo"></small></div><a id="kLink" class="btn" target="_blank" rel="noopener" hidden>Buka</a></div>
-<h2>Layanan</h2><div class="tiles"><button data-go="Request ustadz"><i style="background:#fdeaea;color:#e0484d"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg></i>Ustadz</button><button data-go="Request tema kajian"><i style="background:#e5eefe;color:#0f8a5f"><svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zv14"/></svg></i>Tema</button><button data-go="Saran dan masukan"><i style="background:#e0f6ef;color:#0e9c78"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></i>Saran</button><button data-go="Pertanyaan"><i style="background:#fff2d9;color:#d98a06"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9c1-3 7-2 5 1l-2 2v2m0 3v.5"/></svg></i>Tanya</button></div>
-<button type="button" class="banner" id="bWa"><i><svg viewBox="0 0 24 24"><path d="M12 21c-9-9-7-17 0-17s9 8 0 17z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span>Punya pertanyaan? Chat admin lewat WhatsApp</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-<div class="judul"><h2>Program kerja</h2><button type="button" id="bSemua">Lihat semua</button></div><div id="prokerPub"></div>
-</section>
-<section id="kirim" hidden>
-<h2>Saran dan request</h2>
-<form id="fKirim">
-<select name="jenis"><option>Saran dan masukan</option><option>Request ustadz</option><option>Request tema kajian</option><option>Pertanyaan</option></select>
-<input name="nama" placeholder="Nama (boleh dikosongkan)" maxlength="80">
-<input name="kontak" placeholder="Nomor WA (opsional)" maxlength="20">
-<textarea name="isi" rows="4" placeholder="Tulis pesan, nama ustadz, atau tema" required maxlength="800"></textarea>
-<button>Kirim ke kotak saran</button><button type="button" class="alt" id="viaWa">Kirim lewat WhatsApp</button>
-</form>
+<main><header class="atas"><div class="row"><div><small>Aplikasi pengurus</small><b>Admin AMM</b></div><span class="av">AD</span></div><h1>Kelola kegiatan umat.</h1></header>
+<div class="sheet">
+<p id="status" class="card" hidden></p>
+<form id="login" class="card"><input id="sandi" type="password" placeholder="Kata sandi pengurus" required><button>Masuk</button></form>
+<section id="pengurus" hidden>
+<nav class="wave"><button type="button" data-t="ustadz" class="on" aria-label="Ustadz" title="Ustadz"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0z"/></svg></button><button type="button" data-t="kas" class="" aria-label="Kas" title="Kas"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M15 12h6"/></svg></button><button type="button" data-t="atur" class="" aria-label="Atur jadwal kajian" title="Atur jadwal kajian"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-t="proker" class="" aria-label="Program kerja" title="Program kerja"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 12l2 2 4-4"/></svg></button><button type="button" data-t="masuk" class="" aria-label="Kotak masuk" title="Kotak masuk"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-4 15l-4 1 1-4a8 8 0 0 1 7-12z"/></svg></button></nav>
+
+<div data-p="ustadz"><h2>Kontak ustadz</h2>
+<form data-c="ustadz"><input name="nama" placeholder="Nama ustadz" required><input name="wa" inputmode="tel" placeholder="Nomor WA, mis. 08123456789" required><input name="bidang" placeholder="Bidang kajian"><button>Simpan ustadz</button></form>
+<h2>Pesan undangan</h2><textarea id="tpl" rows="4">Assalamu’alaikum Ustadz {nama}. Kami dari AMM ingin mengundang Ustadz mengisi kajian pada {tanggal} dengan tema {tema}. Apakah Ustadz berkenan?</textarea>
+<input id="tgl" placeholder="Hari dan tanggal"><input id="tema" placeholder="Tema kajian">
+<div id="lUstadz"></div></div>
+
+<div data-p="kas" hidden><h2>Kas</h2>
+<div class="hero"><small style="color:#fff">Saldo kas</small><h1 id="saldo">Rp0</h1><div id="rekap"></div></div>
+<form data-c="kas"><input name="tanggal" type="date" required><select name="tipe"><option value="masuk">Pemasukan</option><option value="keluar">Pengeluaran</option></select><input name="jumlah" type="number" min="1" placeholder="Jumlah (Rp)" required><input name="ket" placeholder="Keterangan" required><button>Catat transaksi</button></form>
+<div id="lKas"></div></div>
+
+<div data-p="proker" hidden><h2>Program kerja</h2>
+<form data-c="proker"><input name="nama" placeholder="Nama program" required><input name="waktu" placeholder="Waktu pelaksanaan"><input name="pj" placeholder="Penanggung jawab"><select name="st"><option>Rencana</option><option>Berjalan</option><option>Selesai</option></select><button>Simpan proker</button></form>
+<div id="lProker"></div></div>
+
+<div data-p="masuk" hidden><h2>Kotak masuk</h2><div id="lMasuk"></div></div>
+
+<div data-p="atur" hidden><h2>Jadwal kajian</h2>
+<form id="fAtur"><input name="judul" placeholder="Judul kajian" required><input name="info" placeholder="Ustadz dan waktu"><input name="url" type="url" placeholder="Link live YouTube (https://youtube.com/watch?v=...)"><input name="admin" inputmode="tel" placeholder="Nomor WA admin untuk pengunjung"><button>Terbitkan jadwal</button></form></div>
 </section>
 </div></main>
-<nav class="wave"><button type="button" data-v="beranda" class="on" aria-label="Beranda" title="Beranda"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button><button type="button" data-v="kirim" class="" aria-label="Saran" title="Saran"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-4 15l-4 1 1-4a8 8 0 0 1 7-12z"/></svg></button><button type="button" data-go="Request ustadz" class="" aria-label="Request ustadz" title="Request ustadz"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="bLive" class="" aria-label="Live kajian" title="Live kajian"><svg viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 1H4zm4 4h4"/></svg></button><button type="button" id="bAdmin" class="" aria-label="Hubungi admin" title="Hubungi admin"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0z"/></svg></button></nav>
 <script>
 // ISI dengan URL Web App dari Apps Script (berakhiran /exec)
 const API='https://script.google.com/macros/s/AKfycbxlYWCW7n8BiVvL5v6mnTJks6sB4Jkh7T0usPhWpYVSDCXVDcyApfTlQbjcTmIGLlFA_A/exec';
@@ -95,35 +101,32 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rp=n=>(n<0?'-':'')+'Rp'+Math.abs(n).toLocaleString('id-ID');
 const wa=(no,t)=>{let n=String(no||'').replace(/\D/g,'');if(n[0]==='0')n='62'+n.slice(1);return 'https://wa.me/'+n+'?text='+encodeURIComponent(t)};
-const list=(el,arr,fn,kosong)=>$(el).innerHTML=arr.length?arr.map(x=>'<div class="card">'+fn(x)+'</div>').join(''):`<div class="card">${kosong}</div>`;
 const say=t=>{const s=$('#status');s.textContent=t;s.hidden=false;s.scrollIntoView({block:'nearest'})};
 const post=async b=>{const r=await (await fetch(API,{method:'POST',body:JSON.stringify(b)})).json();if(r.error)throw new Error(r.error);return r};
 const pk=x=>`<span class="tag">${esc(x.st)}</span><br><b>${esc(x.nama)}</b><small>${esc(x.waktu)}</small>`;
-let data={pub:[],proker:[]};
-const kj=()=>data.pub.find(x=>x.id==='kajian')||{};
-function render(){const k=kj(),q=$('#cari').value.toLowerCase();
- $('#kJudul').textContent=k.judul||'Belum ada jadwal kajian';$('#kInfo').textContent=k.info||'Jadwal akan diumumkan pengurus';
- const ok=/^https:\/\//.test(k.url||'');$('#kLink').hidden=!ok;if(ok)$('#kLink').href=k.url;
- const yt=ok&&k.url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/))([\w-]{11})/),id=yt?yt[1]:'';
- if($('#layar').dataset.isi!==(id||String(!!ok))){$('#layar').dataset.isi=id||String(!!ok);
-  $('#layar').innerHTML=id?`<iframe src="https://www.youtube.com/embed/${id}" title="Live kajian" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`:ok?'Tekan Buka untuk menonton':'Belum ada siaran langsung'}
- list('#prokerPub',data.proker.filter(x=>String(x.nama).toLowerCase().includes(q)),pk,'Program kerja belum diumumkan.')}
-const pilih=b=>$$('nav button').forEach(x=>x.classList.toggle('on',x===b));
-const tampil=b=>{$('#status').hidden=true;pilih(b);$$('section').forEach(x=>x.hidden=x.id!==b.dataset.v)};
-$$('nav [data-v]').forEach(b=>b.onclick=()=>tampil(b));
-$$('[data-go]').forEach(b=>b.onclick=()=>{tampil($('nav [data-v=kirim]'));if(b.closest('nav'))pilih(b);$('#fKirim').elements.jenis.value=b.dataset.go});
-$('#cari').oninput=render;
-$('#bLive').onclick=()=>{tampil($('nav [data-v=beranda]'));pilih($('#bLive'));$('#layar').scrollIntoView({behavior:'smooth',block:'center'})};
-$('#bSemua').onclick=()=>{const p=$('#prokerPub');p.style.flexDirection=p.style.flexDirection?'':'column';$('#bSemua').textContent=p.style.flexDirection?'Ringkas':'Lihat semua'};
-$('#bWa').onclick=()=>$('#bAdmin').click();
-$('#bAdmin').onclick=()=>{pilih($('#bAdmin'));const k=kj();if(k.admin)window.open(wa(k.admin,'Assalamu’alaikum, saya ingin bertanya.'),'_blank');else say('Nomor WA admin belum diatur pengurus.')};
-$('#fKirim').onsubmit=async e=>{e.preventDefault();const f=e.target,btn=f.querySelector('button');
- if(!API)return say('Website belum tersambung. Gunakan tombol WhatsApp.');
- btn.disabled=true;try{await post({a:'kirim',v:Object.fromEntries(new FormData(f))});f.reset();say('Pesan terkirim. Jazakumullah khairan.')}catch(x){say('Pesan belum terkirim. Periksa koneksi lalu coba lagi.')}btn.disabled=false};
-$('#viaWa').onclick=()=>{const k=kj(),v=Object.fromEntries(new FormData($('#fKirim')));
- if(!k.admin)return say('Nomor WA admin belum diatur pengurus.');
- window.open(wa(k.admin,`${v.jenis}\nDari: ${v.nama||'Hamba Allah'}\n${v.isi}`),'_blank')};
-$$('[data-go]').forEach(b=>b.onclick=()=>{$('nav [data-v=kirim]').click();$('#fKirim').elements.jenis.value=b.dataset.go});
-render();
-if(API)fetch(API).then(r=>r.json()).then(d=>{data=d;render()}).catch(()=>say('Jadwal belum bisa dimuat. Coba muat ulang halaman.'));
+let data={pub:[],proker:[],ustadz:[],kas:[],masuk:[]},key='';
+const hapus=(c,id)=>`<button class="alt" data-del="${c}" data-id="${esc(id)}">Hapus</button>`;
+const list=(el,arr,fn,kosong)=>$(el).innerHTML=arr.length?arr.map(x=>'<div class="card">'+fn(x)+'</div>').join(''):`<div class="card">${kosong}</div>`;
+function pesan(u){return $('#tpl').value.replace('{nama}',u.nama).replace('{tanggal}',$('#tgl').value||'(tanggal)').replace('{tema}',$('#tema').value||'(tema)')}
+function render(){
+ list('#lProker',data.proker,x=>pk(x)+`<small>PJ: ${esc(x.pj)}</small>`+hapus('proker',x.id),'Tambahkan program pertama di atas.');
+ list('#lUstadz',data.ustadz,x=>`<div class="row"><span class="av">${esc(String(x.nama).slice(0,2).toUpperCase())}</span><div><b>${esc(x.nama)}</b><small>${esc(x.bidang)} ${esc(x.wa)}</small></div></div><a class="btn" target="_blank" rel="noopener" href="${esc(wa(x.wa,pesan(x)))}">Hubungi via WA</a>`+hapus('ustadz',x.id),'Belum ada kontak ustadz.');
+ let m=0,o=0;data.kas.forEach(x=>x.tipe==='masuk'?m+=+x.jumlah:o+=+x.jumlah);
+ $('#saldo').textContent=rp(m-o);$('#rekap').textContent=`Masuk ${rp(m)}, keluar ${rp(o)}`;
+ list('#lKas',[...data.kas].sort((a,b)=>b.tanggal.localeCompare(a.tanggal)),x=>`<b>${x.tipe==='masuk'?'+':'-'} ${rp(+x.jumlah)}</b><small>${esc(x.tanggal)}, ${esc(x.ket)}</small>`+hapus('kas',x.id),'Belum ada transaksi.');
+ const all=[...data.masuk].sort((a,b)=>b.t-a.t);
+ list('#lMasuk',all,x=>`<b>${esc(x.jenis)}</b><small>${esc(x.nama||'Hamba Allah')}, ${esc(new Date(x.t).toLocaleDateString('id-ID'))}</small><div>${esc(x.isi)}</div>`+(x.kontak?`<a class="btn" target="_blank" rel="noopener" href="${esc(wa(x.kontak,'Assalamu’alaikum, terima kasih atas pesan Anda.'))}">Balas via WA</a>`:'')+hapus('masuk',x.id),'Belum ada pesan masuk.');
+}
+async function muat(){if(API)data={...data,...await post({a:'all',key})};else{try{Object.assign(data,JSON.parse(localStorage.amm||'{}'))}catch(e){}}
+ const k=data.pub.find(x=>x.id==='kajian')||{};for(const e of $('#fAtur').elements)if(e.name)e.value=k[e.name]||'';render()}
+async function ubah(a,c,id,v){try{if(API){await post({a,key,c,id,v});await muat()}else{data[c]=data[c].filter(x=>x.id!==id);if(a==='put')data[c].push({...v,id});try{localStorage.amm=JSON.stringify(data)}catch(e){}render()}return true}
+ catch(e){say('Gagal menyimpan. '+e.message);return false}}
+$('#login').onsubmit=async e=>{e.preventDefault();key=$('#sandi').value;
+ try{await muat();$('#login').hidden=true;$('#pengurus').hidden=false;$('#status').hidden=true;if(!API)say('Mode coba: API belum diisi, sandi tidak diperiksa.')}catch(x){say('Tidak bisa masuk. '+x.message)}};
+$$('.wave [data-t]').forEach(b=>b.onclick=()=>{$$('.wave [data-t]').forEach(x=>x.classList.toggle('on',x===b));$$('[data-p]').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t)});
+$$('form[data-c]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;if(await ubah('put',f.dataset.c,'d'+Date.now(),Object.fromEntries(new FormData(f))))f.reset();b.disabled=false});
+$('#fAtur').onsubmit=async e=>{e.preventDefault();if(await ubah('put','pub','kajian',Object.fromEntries(new FormData(e.target))))say('Jadwal diterbitkan.')};
+['#tpl','#tgl','#tema'].forEach(s=>$(s).oninput=render);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;
+ if(b.dataset.yakin)ubah('del',b.dataset.del,b.dataset.id);else{b.dataset.yakin=1;b.textContent='Tekan lagi untuk hapus'}});
 </script></body></html>
